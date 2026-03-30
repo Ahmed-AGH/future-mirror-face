@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0E1A">
+<title>مرآة المستقبل | Future Mirror — جمعية أسس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --em:#059669;--emD:#065F46;--emP:#D1FAE5;--emG:#10B981;
+  --gld:#DAA520;--dk:#0A0E1A;--dkr:#060912;
+  --w:#FFF;--tx:#E2E8F0;--dim:#64748B;
+  --red:#EF4444;--blue:#3B82F6;--pur:#8B5CF6;--org:#EA580C;
+  --font:'Noto Kufi Arabic','Tajawal',sans-serif;
+  --fontB:'Tajawal','Noto Kufi Arabic',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--dkr);font-family:var(--font)}
+body{position:fixed;inset:0}
+.screen{position:absolute;inset:0;transition:opacity .5s,transform .5s}
+.screen.hidden{opacity:0;pointer-events:none;transform:scale(1.03)}
+
+/* ─── Welcome ─── */
+#welcome{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 30%,#0D2818,var(--dk) 60%,var(--dkr));
+}
+.glow1{position:absolute;top:-15%;right:-10%;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,#05966918,transparent 65%);pointer-events:none}
+.glow2{position:absolute;bottom:-10%;left:-8%;width:45vw;height:45vw;border-radius:50%;background:radial-gradient(circle,#DAA52010,transparent 65%);pointer-events:none}
+.welcome-inner{position:relative;z-index:2;text-align:center;max-width:480px;opacity:0;transform:translateY(40px);animation:fadeUp 1s .2s forwards}
+.logo-box{width:90px;height:90px;border-radius:26px;margin:0 auto 18px;background:linear-gradient(135deg,var(--emD),var(--gld));display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px #05966933,0 0 120px #DAA52015}
+.logo-box span{font-size:26px;font-weight:900;color:var(--w)}
+#welcome h1{font-size:clamp(30px,8vw,42px);font-weight:900;color:var(--w);margin-bottom:6px}
+.subtitle{font-family:var(--fontB);font-size:15px;color:var(--emG);margin-bottom:4px}
+.subtitle2{font-family:var(--fontB);font-size:12px;color:var(--dim);margin-bottom:22px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.pill{padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--tx);font-weight:600;display:flex;align-items:center;gap:5px}
+.desc{font-family:var(--fontB);font-size:14px;color:var(--dim);line-height:1.8;margin-bottom:24px;max-width:380px;margin-left:auto;margin-right:auto}
+.start-btn{padding:16px 48px;border-radius:18px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--emD),var(--em));color:var(--w);font-size:18px;font-family:var(--font);font-weight:800;box-shadow:0 8px 32px #05966944;transition:transform .15s}
+.start-btn:active{transform:scale(.96)}
+.note{font-family:var(--fontB);font-size:11px;color:var(--dim);margin-top:14px;line-height:1.6}
+.target-badge{margin-top:16px;padding:6px 18px;border-radius:20px;background:#05966918;display:inline-block;font-size:12px;color:var(--em);font-weight:700}
+
+/* ─── Mirror ─── */
+#mirror video{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#mirror canvas{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.top-bar{position:absolute;top:0;left:0;right:0;z-index:20;padding:env(safe-area-inset-top,10px) 14px 8px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent)}
+.top-btn{background:rgba(0,0,0,.45);border:none;border-radius:12px;padding:8px 14px;color:var(--w);font-size:12px;font-family:var(--font);cursor:pointer;font-weight:700;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand-tag{background:rgba(0,0,0,.45);border-radius:12px;padding:8px 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;color:var(--emG);font-weight:700}
+.msg-bar{position:absolute;top:56px;left:14px;right:14px;z-index:15;display:flex;justify-content:center}
+.msg-pill{background:rgba(0,0,0,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;padding:12px 20px;max-width:400px;font-family:var(--fontB);font-size:13px;color:var(--tx);text-align:center;line-height:1.7;animation:slideDown .4s ease}
+.bottom{position:absolute;bottom:0;left:0;right:0;z-index:20;background:linear-gradient(to top,rgba(0,0,0,.88) 65%,transparent);padding:36px 14px calc(env(safe-area-inset-bottom,12px) + 12px)}
+.prompt{font-size:14px;color:var(--w);text-align:center;margin-bottom:12px;font-weight:700}
+.sc-grid{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sc-btn{padding:10px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.12);background:rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--w);font-size:12px;font-family:var(--font);cursor:pointer;font-weight:700;display:flex;align-items:center;gap:6px;transition:all .2s}
+.label-row{display:flex;justify-content:center;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.active-pill{padding:5px 14px;border-radius:16px;font-size:12px;font-weight:700}
+.change-btn{padding:5px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:var(--dim);font-size:11px;font-family:var(--font);cursor:pointer;font-weight:600}
+.tl-row{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.tl-btn{padding:9px 14px;border-radius:11px;border:none;background:rgba(255,255,255,.1);color:#AAA;font-size:12px;font-family:var(--font);cursor:pointer;font-weight:700;transition:all .25s}
+.prog-track{max-width:400px;margin:0 auto 12px;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;transition:width .15s linear}
+.act-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.act-btn{padding:10px 18px;border-radius:12px;border:none;font-size:12px;font-family:var(--font);cursor:pointer;font-weight:700;transition:transform .15s}
+.act-btn:active{transform:scale(.96)}
+.hint{font-family:var(--fontB);font-size:10px;color:var(--dim);text-align:center;margin-top:8px}
+
+/* ─── Comparison ─── */
+#comparison{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:14px;background:var(--dk);overflow-y:auto}
+#comparison h2{font-size:18px;color:var(--w);text-align:center}
+.compare-grid{display:flex;gap:12px;max-width:700px;width:100%;justify-content:center;flex-wrap:wrap}
+.compare-col{flex:1 1 260px;max-width:340px}
+.compare-label{font-size:13px;text-align:center;margin-bottom:8px;font-weight:700}
+.compare-col img{width:100%;border-radius:14px;display:block}
+.ai-loading{width:100%;aspect-ratio:4/3;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(255,255,255,.05)}
+.spinner{width:40px;height:40px;border:4px solid rgba(255,255,255,.1);border-radius:50%;animation:spin 1s linear infinite}
+.ai-error{width:100%;aspect-ratio:4/3;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:20px;text-align:center}
+.compare-msg{max-width:500px;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.06);text-align:center}
+.compare-msg p{font-family:var(--fontB);font-size:13px;color:var(--tx);line-height:1.7;margin:0}
+.compare-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.c-btn{padding:11px 22px;border-radius:13px;font-size:13px;font-family:var(--font);cursor:pointer;font-weight:600}
+
+/* ─── Captured ─── */
+#capturedView{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;background:var(--dk)}
+#capturedView img{max-width:100%;max-height:70dvh;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.cap-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+
+/* ─── Loading ─── */
+#camLoading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--dkr);z-index:30;flex-direction:column;gap:12px}
+
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ WELCOME ═══════════ -->
+<div id="welcome" class="screen">
+  <div class="glow1"></div><div class="glow2"></div>
+  <div class="welcome-inner">
+    <div class="logo-box"><span>مرآة</span></div>
+    <h1>مرآة المستقبل</h1>
+    <p class="subtitle">Future Mirror — AI + AR Experience</p>
+    <p class="subtitle2">جمعية أسس الوقائية — الرياض</p>
+    <div class="pills">
+      <span class="pill">🧬 تتبع ملامح الوجه</span>
+      <span class="pill">🤖 ذكاء اصطناعي حقيقي</span>
+      <span class="pill">📸 صورة قبل وبعد</span>
+    </div>
+    <p class="desc">شاهد تأثير المواد الضارة على مظهرك بفلاتر مباشرة + صورة بالذكاء الاصطناعي من HuggingFace</p>
+    <button class="start-btn" onclick="startApp()">ابدأ التجربة 🧬</button>
+    <p class="note">يعمل على iPhone Safari • iPad • Android Chrome<br>لا يتم حفظ أي صور على خوادمنا</p>
+    <div class="target-badge">🎯 الشباب 13-23 سنة | مخدرات • مؤثرات عقلية • سلوكيات إدمانية</div>
+  </div>
+</div>
+
+<!-- ═══════════ MIRROR ═══════════ -->
+<div id="mirror" class="screen hidden">
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="display"></canvas>
+  <div id="camLoading"><div style="font-size:48px">📸</div><p style="font-size:15px;color:var(--tx)">جاري تشغيل الكاميرا...</p></div>
+  <div class="top-bar">
+    <button class="top-btn" onclick="goBack()">→ خروج</button>
+    <span class="brand-tag">مرآة المستقبل 🪞</span>
+  </div>
+  <div class="msg-bar" id="msgBar" style="display:none"><div class="msg-pill" id="msgText"></div></div>
+  <div class="bottom">
+    <div id="selectorPanel">
+      <p class="prompt">اختر السيناريو لمشاهدة التأثير على ملامحك</p>
+      <div class="sc-grid" id="scGrid"></div>
+    </div>
+    <div id="controlPanel" style="display:none">
+      <div class="label-row"><span class="active-pill" id="activePill"></span><button class="change-btn" onclick="resetScenario()">تغيير ↩</button></div>
+      <div class="tl-row" id="tlRow"></div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="act-row">
+        <button class="act-btn" style="background:var(--w);color:var(--dk)" onclick="captureQuick()">📸 صورة سريعة</button>
+        <button class="act-btn" id="aiBtn" onclick="generateAI()" style="color:var(--w)">🤖 صورة بالذكاء الاصطناعي</button>
+      </div>
+      <p class="hint">📸 سريعة = فلتر مباشر | 🤖 AI = نموذج ذكاء اصطناعي (5-15 ثانية)</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ COMPARISON ═══════════ -->
+<div id="comparison" class="screen hidden">
+  <h2 id="compTitle"></h2>
+  <div class="compare-grid">
+    <div class="compare-col">
+      <p class="compare-label" style="color:var(--emG)">📸 الآن — صورتك الحقيقية</p>
+      <img id="compOriginal" src="" style="border:3px solid var(--emG)">
+    </div>
+    <div class="compare-col">
+      <p class="compare-label" id="compAiLabel" style="">🤖 مستقبلك بالذكاء الاصطناعي</p>
+      <div id="compAiContent"></div>
+    </div>
+  </div>
+  <div class="compare-msg" id="compMsg" style="display:none"><p id="compMsgText"></p></div>
+  <div class="compare-actions" id="compActions"></div>
+  <p style="font-family:var(--fontB);font-size:11px;color:var(--dim);text-align:center">#مرآة_المستقبل #جمعية_أسس #وعي | شارك صورتك لنشر الوعي!</p>
+</div>
+
+<!-- ═══════════ CAPTURED ═══════════ -->
+<div id="capturedView" class="screen hidden">
+  <img id="capImg" src="">
+  <div class="cap-actions">
+    <button class="c-btn" style="border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--w)" onclick="showScreen('mirror')">العودة للمرآة 🔄</button>
+    <button class="c-btn" style="border:none;background:var(--em);color:var(--w);font-weight:700" onclick="downloadImg(document.getElementById('capImg').src,'future-mirror.png')">حفظ الصورة ⬇️</button>
+  </div>
+</div>
+
+<script>
+// ═══════════ DATA ═══════════
+const SC={
+  healthy:{ar:"حياة صحية",icon:"💚",color:"#10B981",fx:{br:1.08,co:1.05,sa:1.15,se:0,hu:0,gr:0,vS:.12,vC:[16,185,129]},msg:{5:"بعد 5 سنوات: بشرتك نضرة وصحتك ممتازة ✨",10:"بعد 10 سنوات: طاقتك عالية ومظهرك حيوي 💪",20:"بعد 20 سنة: صحتك هي ثروتك الحقيقية 🌟"},aiAge:{5:25,10:30,20:40}},
+  smoking:{ar:"التدخين",icon:"🚬",color:"#F59E0B",fx:{br:.82,co:.88,sa:.55,se:.35,hu:8,gr:.2,vS:.55,vC:[60,40,10]},msg:{5:"بعد 5 سنوات: بداية اصفرار البشرة وهالات حول العينين 😟",10:"بعد 10 سنوات: تجاعيد مبكرة وشحوب واضح 😰",20:"بعد 20 سنة: شيخوخة مبكرة وتدهور صحي كبير 💔"},aiAge:{5:30,10:45,20:65}},
+  vaping:{ar:"الفيب",icon:"💨",color:"#8B5CF6",fx:{br:.88,co:.9,sa:.65,se:.15,hu:-5,gr:.18,vS:.45,vC:[40,30,60]},msg:{5:"بعد 5 سنوات: جفاف البشرة وبهتان الملامح 😕",10:"بعد 10 سنوات: هالات داكنة وشحوب مزمن 😟",20:"بعد 20 سنة: تلف واضح في البشرة والجهاز التنفسي 💔"},aiAge:{5:28,10:40,20:58}},
+  drugs:{ar:"المخدرات",icon:"⚠️",color:"#EF4444",fx:{br:.7,co:.78,sa:.3,se:.2,hu:15,gr:.45,vS:.7,vC:[20,10,10]},msg:{5:"بعد 5 سنوات: هالات شديدة وفقدان وزن غير طبيعي 😰",10:"بعد 10 سنوات: تدهور شديد في الملامح والبنية 💀",20:"بعد 20 سنة: أضرار جسيمة قد لا يمكن إصلاحها ⚠️"},aiAge:{5:35,10:55,20:75}}
+};
+
+const HF_URLS = [
+  "https://robys01-face-aging.hf.space",
+  "https://penpen-age-transformation.hf.space"
+];
+
+// ═══════════ STATE ═══════════
+let curSc=null,curTL=0,progress=0,target=0,animFrame=null,stream=null;
+const video=document.getElementById("cam"),canvas=document.getElementById("display"),ctx=canvas.getContext("2d");
+
+function lerp(a,b,t){return a+(b-a)*t}
+
+// ═══════════ SCREENS ═══════════
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function startApp(){
+  showScreen("mirror");
+  initCamera();
+  buildScenarioGrid();
+}
+
+function goBack(){
+  if(animFrame)cancelAnimationFrame(animFrame);
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  resetScenario();
+  showScreen("welcome");
+}
+
+// ═══════════ CAMERA ═══════════
+async function initCamera(){
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:960}},audio:false});
+    video.srcObject=stream;
+    video.onloadedmetadata=()=>{video.play();document.getElementById("camLoading").style.display="none";startRender()};
+  }catch(e){
+    document.getElementById("camLoading").innerHTML='<div style="text-align:center;padding:24px"><div style="font-size:56px;margin-bottom:16px">📸</div><h2 style="color:var(--w);font-size:20px;margin-bottom:12px">تعذر الوصول للكاميرا</h2><p style="color:var(--dim);font-size:14px;line-height:1.8;margin-bottom:20px">تأكد من السماح بالوصول للكاميرا في إعدادات المتصفح</p><button class="start-btn" onclick="goBack()" style="font-size:15px;padding:12px 28px">العودة ←</button></div>';
+  }
+}
+
+// ═══════════ RENDER LOOP ═══════════
+function startRender(){
+  function render(){
+    if(video.readyState<2){animFrame=requestAnimationFrame(render);return}
+    const vw=video.videoWidth,vh=video.videoHeight;
+    canvas.width=vw;canvas.height=vh;
+    
+    const diff=target-progress;
+    if(Math.abs(diff)>0.002)progress+=diff*0.04;
+    
+    const t=progress,sc=curSc?SC[curSc]:null;
+    ctx.save();ctx.translate(vw,0);ctx.scale(-1,1);
+    if(sc&&t>0){
+      const f=sc.fx;
+      ctx.filter=`brightness(${lerp(1,f.br,t)}) contrast(${lerp(1,f.co,t)}) saturate(${lerp(1,f.sa,t)}) sepia(${lerp(0,f.se,t)}) hue-rotate(${lerp(0,f.hu,t)}deg) grayscale(${lerp(0,f.gr,t)})`;
+    }
+    ctx.drawImage(video,0,0,vw,vh);ctx.filter="none";ctx.restore();
+    
+    if(sc&&t>0){
+      const vs=lerp(0,sc.fx.vS,t);
+      if(vs>0.01){
+        const g=ctx.createRadialGradient(vw/2,vh/2,vw*.25,vw/2,vh/2,vw*.7);
+        g.addColorStop(0,"rgba(0,0,0,0)");
+        const vc=sc.fx.vC;
+        g.addColorStop(1,`rgba(${vc[0]},${vc[1]},${vc[2]},${vs})`);
+        ctx.fillStyle=g;ctx.fillRect(0,0,vw,vh);
+      }
+    }
+    
+    document.getElementById("progFill").style.width=(progress*100)+"%";
+    document.getElementById("progFill").style.background=sc?`linear-gradient(90deg,var(--em),${sc.color})`:"var(--em)";
+    animFrame=requestAnimationFrame(render);
+  }
+  animFrame=requestAnimationFrame(render);
+}
+
+// ═══════════ UI BUILD ═══════════
+function buildScenarioGrid(){
+  const grid=document.getElementById("scGrid");grid.innerHTML="";
+  Object.entries(SC).forEach(([k,s])=>{
+    const btn=document.createElement("button");btn.className="sc-btn";
+    btn.innerHTML=`<span style="font-size:18px">${s.icon}</span><span>${s.ar}</span>`;
+    btn.onclick=()=>selectScenario(k);
+    grid.appendChild(btn);
+  });
+}
+
+function selectScenario(key){
+  curSc=key;const sc=SC[key];
+  document.getElementById("selectorPanel").style.display="none";
+  document.getElementById("controlPanel").style.display="block";
+  const pill=document.getElementById("activePill");
+  pill.style.background=sc.color+"22";pill.style.border=`1px solid ${sc.color}44`;pill.style.color=sc.color;
+  pill.textContent=`${sc.icon} ${sc.ar}`;
+  const aiBtn=document.getElementById("aiBtn");
+  aiBtn.style.background=`linear-gradient(135deg,${sc.color},var(--pur))`;
+  aiBtn.style.boxShadow=`0 4px 20px ${sc.color}44`;
+  buildTimeline(sc);
+  animateTo(5);
+}
+
+function buildTimeline(sc){
+  const row=document.getElementById("tlRow");row.innerHTML="";
+  [{y:0,l:"الآن"},{y:5,l:"5 سنوات"},{y:10,l:"10 سنوات"},{y:20,l:"20 سنة"}].forEach(t=>{
+    const btn=document.createElement("button");btn.className="tl-btn";btn.textContent=t.l;
+    btn.onclick=()=>animateTo(t.y);
+    if(curTL===t.y){btn.style.background=sc.color;btn.style.color="#fff";btn.style.boxShadow=`0 4px 16px ${sc.color}44`}
+    row.appendChild(btn);
+  });
+}
+
+function animateTo(years){
+  curTL=years;target=years/20;
+  document.getElementById("msgBar").style.display="none";
+  const sc=SC[curSc];
+  // Update timeline buttons
+  const btns=document.getElementById("tlRow").children;
+  [0,5,10,20].forEach((y,i)=>{
+    if(!btns[i])return;
+    const active=y===years;
+    btns[i].style.background=active?sc.color:"rgba(255,255,255,.1)";
+    btns[i].style.color=active?"#fff":"#AAA";
+    btns[i].style.boxShadow=active?`0 4px 16px ${sc.color}44`:"none";
+  });
+  setTimeout(()=>{
+    if(curSc&&SC[curSc].msg[years]){
+      document.getElementById("msgText").innerHTML=`<span style="color:${sc.color}">${sc.icon}</span> ${SC[curSc].msg[years]}`;
+      document.getElementById("msgBar").style.display="flex";
+    }
+  },1500);
+}
+
+function resetScenario(){
+  curSc=null;curTL=0;progress=0;target=0;
+  document.getElementById("selectorPanel").style.display="block";
+  document.getElementById("controlPanel").style.display="none";
+  document.getElementById("msgBar").style.display="none";
+}
+
+// ═══════════ CAPTURE ═══════════
+function captureQuick(){
+  const cap=document.createElement("canvas");
+  const cw=canvas.width,ch=canvas.height;cap.width=cw;cap.height=ch+100;
+  const cx=cap.getContext("2d");cx.drawImage(canvas,0,0);
+  cx.fillStyle="#0A0E1A";cx.fillRect(0,ch,cw,100);
+  const sc=SC[curSc];
+  cx.font=`bold ${Math.max(16,cw*.025)}px Tajawal,sans-serif`;cx.fillStyle="#fff";cx.textAlign="center";
+  cx.fillText(`مرآة المستقبل — ${sc?.ar||""} (${curTL} سنة)`,cw/2,ch+35);
+  cx.font=`${Math.max(12,cw*.017)}px Tajawal,sans-serif`;cx.fillStyle="#059669";
+  cx.fillText("جمعية أسس الوقائية | Osos Preventive Association",cw/2,ch+58);
+  cx.fillStyle="#64748B";cx.font=`${Math.max(10,cw*.014)}px Tajawal,sans-serif`;
+  cx.fillText("حماية وتحصين المجتمع من آفة المخدرات 🛡️",cw/2,ch+80);
+  document.getElementById("capImg").src=cap.toDataURL("image/png");
+  showScreen("capturedView");
+}
+
+// ═══════════ AI GENERATION ═══════════
+async function generateAI(){
+  if(!curSc||curTL===0)return;
+  const originalImg=canvas.toDataURL("image/jpeg",.9);
+  const sc=SC[curSc];
+  const tgtAge=sc.aiAge[curTL]||40;
+
+  // Show comparison screen
+  showScreen("comparison");
+  document.getElementById("compTitle").innerHTML=`${sc.icon} ${sc.ar} — ${curTL} سنة`;
+  document.getElementById("compOriginal").src=originalImg;
+  document.getElementById("compAiLabel").style.color=sc.color;
+  
+  // Show loading
+  document.getElementById("compAiContent").innerHTML=`<div class="ai-loading" style="border:3px solid ${sc.color}"><div class="spinner" style="border-top-color:${sc.color}"></div><p style="font-family:var(--fontB);font-size:14px;color:var(--tx)">جاري المعالجة بالذكاء الاصطناعي...</p><p style="font-family:var(--fontB);font-size:11px;color:var(--dim)">HuggingFace Face Aging Model</p></div>`;
+  
+  // Show message
+  if(sc.msg[curTL]){
+    document.getElementById("compMsg").style.display="block";
+    document.getElementById("compMsg").style.borderLeft=`3px solid ${sc.color}30`;
+    document.getElementById("compMsgText").innerHTML=`${sc.icon} ${sc.msg[curTL]}`;
+  }
+
+  // Build actions (initially just back button)
+  document.getElementById("compActions").innerHTML=`<button class="c-btn" style="border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--w)" onclick="showScreen('mirror')">العودة للمرآة 🔄</button><button class="c-btn" style="border:none;background:rgba(255,255,255,.1);color:var(--w)" onclick="downloadImg('${originalImg}','mirror-original.png')">حفظ الأصلية ⬇️</button>`;
+
+  // Call HuggingFace API
+  let aiResult=null;
+  for(const baseUrl of HF_URLS){
+    try{
+      // Method 1: /api/predict
+      const res=await fetch(baseUrl+"/api/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:[originalImg,20,tgtAge]})});
+      if(res.ok){
+        const data=await res.json();
+        if(data?.data?.[0]){
+          const out=data.data[0];
+          if(typeof out==="string"&&out.startsWith("data:"))aiResult=out;
+          else if(out?.url)aiResult=out.url;
+          else if(out?.path)aiResult=baseUrl+"/file="+out.path;
+        }
+      }
+      if(aiResult)break;
+    }catch(e){}
+    
+    try{
+      // Method 2: /call/predict (async)
+      const res=await fetch(baseUrl+"/call/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:[originalImg,20,tgtAge]})});
+      if(res.ok){
+        const{event_id}=await res.json();
+        for(let i=0;i<20;i++){
+          await new Promise(r=>setTimeout(r,1500));
+          try{
+            const sr=await fetch(baseUrl+"/call/predict/"+event_id);
+            const txt=await sr.text();
+            if(txt.includes('"complete"')){
+              const lines=txt.split("\n");
+              for(const line of lines){
+                if(line.startsWith("data:")){
+                  const d=JSON.parse(line.slice(5));
+                  if(d?.[0]){
+                    if(typeof d[0]==="string")aiResult=d[0];
+                    else if(d[0]?.url)aiResult=d[0].url;
+                  }
+                }
+              }
+              break;
+            }
+          }catch(e){}
+        }
+      }
+      if(aiResult)break;
+    }catch(e){}
+  }
+
+  // Show result
+  if(aiResult){
+    document.getElementById("compAiContent").innerHTML=`<img src="${aiResult}" style="width:100%;border-radius:14px;border:3px solid ${sc.color}" alt="AI Aged">`;
+    document.getElementById("compActions").innerHTML=`<button class="c-btn" style="border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--w)" onclick="showScreen('mirror')">العودة للمرآة 🔄</button><button class="c-btn" style="border:none;background:rgba(255,255,255,.1);color:var(--w)" onclick="downloadImg('${originalImg}','mirror-original.png')">حفظ الأصلية ⬇️</button><button class="c-btn" style="border:none;background:var(--em);color:var(--w);font-weight:700" onclick="downloadImg('${aiResult}','mirror-ai-aged.png')">حفظ صورة AI ⬇️</button>`;
+  }else{
+    document.getElementById("compAiContent").innerHTML=`<div class="ai-error" style="border:3px solid #F59E0B;background:rgba(245,158,11,.08)"><span style="font-size:36px">⚠️</span><p style="font-family:var(--fontB);font-size:13px;color:#F59E0B;line-height:1.7">نموذج الذكاء الاصطناعي غير متاح حالياً</p><p style="font-family:var(--fontB);font-size:11px;color:var(--dim)">HuggingFace Space قد يكون في وضع السكون. جرّب مرة أخرى بعد دقيقة.</p><button class="act-btn" style="background:#F59E0B;color:var(--dk);font-size:12px;margin-top:6px" onclick="generateAI()">إعادة المحاولة 🔄</button></div>`;
+  }
+}
+
+function downloadImg(src,name){const a=document.createElement("a");a.download=name;a.href=src;a.click()}
+</script>
+</body>
+</html>
